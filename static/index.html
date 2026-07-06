@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algonex - Placement Readiness Intern Management System</title>
+    
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg-decor decor-1"></div>
+    <div class="glass-bg-decor decor-2"></div>
+    <div class="glass-bg-decor decor-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header glass-card">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Algonex</h1>
+                    <p>Placement Readiness & Intern Database</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <span class="status-indicator">
+                    <span class="indicator-dot online"></span>
+                    Backend API Connected
+                </span>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <section class="stats-grid">
+            <!-- Card 1: Total Interns -->
+            <div class="stat-card glass-card">
+                <div class="stat-icon icon-blue">
+                    <i data-lucide="users"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Total Interns</span>
+                    <h3 id="stat-total-students">0</h3>
+                </div>
+            </div>
+
+            <!-- Card 2: Placement Ready -->
+            <div class="stat-card glass-card">
+                <div class="stat-icon icon-green">
+                    <i data-lucide="award"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Placement Ready</span>
+                    <h3 id="stat-eligible-students">0</h3>
+                </div>
+                <div class="stat-sub" id="stat-eligible-percentage">0% of total</div>
+            </div>
+
+            <!-- Card 3: Top Performer (Topper) -->
+            <div class="stat-card glass-card">
+                <div class="stat-icon icon-gold">
+                    <i data-lucide="trophy"></i>
+                </div>
+                <div class="stat-info topper-info">
+                    <span class="stat-label">Top Performer</span>
+                    <h3 id="stat-topper-name">None</h3>
+                    <p id="stat-topper-cgpa">CGPA: N/A</p>
+                </div>
+            </div>
+
+            <!-- Card 4: Total Tech Skills -->
+            <div class="stat-card glass-card clickable" onclick="openSkillsModal()">
+                <div class="stat-icon icon-purple">
+                    <i data-lucide="cpu"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Unique Skills</span>
+                    <h3 id="stat-unique-skills-count">0</h3>
+                </div>
+                <div class="stat-sub">Click to view list</div>
+            </div>
+        </section>
+
+        <!-- Main Workspace -->
+        <main class="main-layout">
+            <!-- Left Side: Add Student Form -->
+            <aside class="sidebar-section">
+                <div class="form-container glass-card">
+                    <div class="section-title">
+                        <i data-lucide="user-plus"></i>
+                        <h2>Add New Student</h2>
+                    </div>
+                    <form id="add-student-form">
+                        <div class="form-group">
+                            <label for="student-name">Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="input-icon" data-lucide="user"></i>
+                                <input type="text" id="student-name" placeholder="e.g. Rahul Verma" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-role">Target Role</label>
+                            <div class="input-wrapper">
+                                <i class="input-icon" data-lucide="briefcase"></i>
+                                <input type="text" id="student-role" placeholder="e.g. Software Engineer Intern" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="student-cgpa">CGPA (0 - 10)</label>
+                                <div class="input-wrapper">
+                                    <i class="input-icon" data-lucide="file-text"></i>
+                                    <input type="number" id="student-cgpa" step="0.01" min="0" max="10" placeholder="e.g. 8.4" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-projects">Projects (comma separated)</label>
+                            <div class="input-wrapper">
+                                <i class="input-icon" data-lucide="folder-git-2"></i>
+                                <input type="text" id="student-projects" placeholder="e.g. E-Commerce, Port Scanner">
+                            </div>
+                            <small class="input-help">Press comma to separate multiple projects</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-skills">Skills (comma separated)</label>
+                            <div class="input-wrapper">
+                                <i class="input-icon" data-lucide="code-2"></i>
+                                <input type="text" id="student-skills" placeholder="e.g. Python, SQL, React" required>
+                            </div>
+                            <small class="input-help">Duplicates will be automatically filtered out</small>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="submit-btn">
+                            <i data-lucide="plus-circle"></i>
+                            Register Profile
+                        </button>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- Right Side: Reports Table & Search -->
+            <section class="content-section">
+                <!-- Search & Filters -->
+                <div class="toolbar glass-card">
+                    <div class="search-box">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="search-input" placeholder="Search students by name...">
+                        <button class="clear-search-btn" id="clear-search-btn" style="display: none;">
+                            <i data-lucide="x"></i>
+                        </button>
+                    </div>
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="eligible">Eligible</button>
+                        <button class="filter-btn" data-filter="ineligible">Ineligible</button>
+                    </div>
+                </div>
+
+                <!-- Table Container -->
+                <div class="table-container glass-card">
+                    <div class="table-header">
+                        <h2>Student Reports & Readiness Status</h2>
+                        <span class="record-count" id="record-count">Showing 0 students</span>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student Profile</th>
+                                    <th>Role Target</th>
+                                    <th>CGPA</th>
+                                    <th>Projects</th>
+                                    <th>Tech Skills</th>
+                                    <th>Readiness</th>
+                                    <th class="actions-col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-table-body">
+                                <!-- Dynamic records go here -->
+                                <tr>
+                                    <td colspan="8" class="empty-state">
+                                        <div class="loader-spinner"></div>
+                                        <p>Loading student database...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Algonex. Placement Readiness Intern Management System. Designed with Premium Dark Glassmorphism.</p>
+        </footer>
+    </div>
+
+    <!-- Modal for Unique Skills -->
+    <div class="modal-backdrop" id="skills-modal">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h2>
+                    <i data-lucide="cpu" class="icon-purple"></i>
+                    All Registered Tech Skills
+                </h2>
+                <button class="close-modal-btn" onclick="closeSkillsModal()">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Here are all unique skills possessed by our pool of registered interns. Duplicates are auto-removed by the system.</p>
+                <div class="skills-tags-container" id="unique-skills-list">
+                    <!-- Dynamic tags go here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Custom Script -->
+    <script src="app.js"></script>
+</body>
+</html>
